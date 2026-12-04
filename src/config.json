@@ -1,0 +1,83 @@
+{
+  "PL_TARGET_DENSITY_PCT": 65.0,
+  "CLOCK_PERIOD": 100.0,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.35,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.5,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "RUN_LINTER": 1,
+  "LINTER_INCLUDE_PDK_MODELS": 1,
+  "CLOCK_PORT": "clk",
+  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_DRC": 0,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+  "FP_SIZING": "absolute",
+  "GRT_ALLOW_CONGESTION": 1,
+  "FP_IO_HLENGTH": 2,
+  "FP_IO_VLENGTH": 2,
+  "FP_PDN_VPITCH": 38.87,
+  "RUN_CTS": 1,
+  "FP_PDN_MULTILAYER": 0,
+  "MAGIC_DEF_LABELS": 0,
+  "MAGIC_WRITE_LEF_PINONLY": 1,
+  "DRT_THREADS": 8,
+  "STA_THREADS": 2,
+  "EXTRA_EXCLUDED_CELLS": [
+    "gf180mcu_fd_sc_mcu7t5v0__dly*"
+  ],
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "CTS_MAX_CAP": 0.15,
+  "CTS_MAX_SLEW": 2.0,
+  "SETUP_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_SLEW_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_CAP_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "CTS_SINK_CLUSTERING_SIZE": 6,
+  "CTS_APPLY_NDR": "none",
+  "CTS_SINK_BUFFER_MAX_CAP_DERATE_PCT": 100,
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 60,
+  "DEFAULT_CORNER": "nom_tt_025C_3v30",
+  "pdk::gf180mcuD": {
+    "DEFAULT_CORNER": "max_ss_125C_3v00"
+  },
+  "LAYERS_RC": {
+    "*": {
+      "Metal2": {
+        "res": 0.000385861,
+        "cap": 0.000135357
+      },
+      "Metal3": {
+        "res": 0.000206673,
+        "cap": 0.000146141
+      },
+      "Metal4": {
+        "res": 0.000168609,
+        "cap": 0.000150688
+      },
+      "Metal5": {
+        "res": 7.92778e-05,
+        "cap": 0.000155595
+      }
+    }
+  },
+  "SIGNAL_WIRE_RC_LAYERS": [
+    "Metal2",
+    "Metal3",
+    "Metal4"
+  ],
+  "CLOCK_WIRE_RC_LAYERS": [
+    "Metal2",
+    "Metal3",
+    "Metal4"
+  ]
+}

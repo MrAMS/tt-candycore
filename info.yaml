@@ -1,0 +1,40 @@
+project:
+  title: "CandyCore"
+  author: "Qijia Yang"
+  discord: ""
+  description: "A small integer dot-product unit for practice with signed arithmetic."
+  language: "Verilog"
+  clock_hz: 10000000
+  tiles: "2x2"
+  top_module: "tt_um_yqj_candycore"
+  source_files:
+    - "project.v"
+    - "dot_core.v"
+
+pinout:
+  ui[0]: "data_in[0]"
+  ui[1]: "data_in[1]"
+  ui[2]: "data_in[2]"
+  ui[3]: "data_in[3]"
+  ui[4]: "data_in[4]"
+  ui[5]: "data_in[5]"
+  ui[6]: "data_in[6]"
+  ui[7]: "data_in[7]"
+  uo[0]: "data_out[0]"
+  uo[1]: "data_out[1]"
+  uo[2]: "data_out[2]"
+  uo[3]: "data_out[3]"
+  uo[4]: "data_out[4]"
+  uo[5]: "data_out[5]"
+  uo[6]: "data_out[6]"
+  uo[7]: "data_out[7]"
+  uio[0]: "write_enable"
+  uio[1]: "command[0]"
+  uio[2]: "command[1]"
+  uio[3]: "command[2]"
+  uio[4]: "read_select[0]"
+  uio[5]: "read_select[1]"
+  uio[6]: "read_select[2]"
+  uio[7]: "read_select[3]"
+
+yaml_version: 6

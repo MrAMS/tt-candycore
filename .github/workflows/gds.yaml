@@ -1,0 +1,64 @@
+name: gds
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      publish_viewer:
+        description: Deploy the GDS viewer to configured GitHub Pages
+        type: boolean
+        default: false
+
+jobs:
+  gds:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Build GDS
+        uses: TinyTapeout/tt-gds-action@ttgf26c
+        with:
+          pdk: gf180mcuD
+          tools-ref: 53ac72e47ea11d042505263ca35e0a7683d12a86
+
+      - name: Save extracted timing reports
+        if: ${{ !cancelled() && hashFiles('runs/wokwi/final/metrics.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: routing-reports
+          path: |
+            runs/wokwi/resolved.json
+            runs/wokwi/final/metrics.json
+            runs/wokwi/*-openroad-stapostpnr/*/checks.rpt
+
+  precheck:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Run Tiny Tapeout Precheck
+        uses: TinyTapeout/tt-gds-action/precheck@ttgf26c
+
+  gl_test:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: GL test
+        uses: TinyTapeout/tt-gds-action/gl_test@ttgf26c
+
+  viewer:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_viewer
+    needs: gds
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write      # to deploy to Pages
+      id-token: write   # to verify the deployment originates from an appropriate source
+    steps:
+      - uses: TinyTapeout/tt-gds-action/viewer@ttgf26c
